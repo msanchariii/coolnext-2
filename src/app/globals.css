@@ -1,0 +1,404 @@
+@import "tailwindcss";
+
+/* =========================================
+   DESIGN SYSTEM - SEMANTIC COLOR TOKENS
+   ========================================= */
+
+:root {
+    /* Base Colors */
+    --background: #ffffff;
+    --foreground: #171717;
+
+    /* Brand Colors - Primary Palette */
+    --primary-50: #f0f9ff;
+    --primary-100: #e0f2fe;
+    --primary-200: #bae6fd;
+    --primary-300: #7dd3fc;
+    --primary-400: #38bdf8;
+    --primary-500: #0ea5e9;
+    --primary-600: #0284c7;
+    --primary-700: #0369a1;
+    --primary-800: #075985;
+    --primary-900: #0c4a6e;
+
+    /* Secondary Palette - Lavender/Purple */
+    --secondary-50: #faf5ff;
+    --secondary-100: #f3e8ff;
+    --secondary-200: #e9d5ff;
+    --secondary-300: #d8b4fe;
+    --secondary-400: #c084fc;
+    --secondary-500: #a855f7;
+    --secondary-600: #9333ea;
+    --secondary-700: #7c3aed;
+    --secondary-800: #6b21a8;
+    --secondary-900: #581c87;
+
+    /* Accent Colors */
+    --accent-orange-50: #fff7ed;
+    --accent-orange-500: #fa6932;
+    --accent-orange-600: #ea580c;
+    --accent-teal-50: #f0fdfa;
+    --accent-teal-500: #69d1d4;
+    --accent-teal-600: #35797a;
+    --accent-golden-50: #fff4ce;
+    --accent-golden-500: #f59e0b;
+
+    /* Neutral Colors */
+    --neutral-50: #f9fafb;
+    --neutral-100: #f3f4f6;
+    --neutral-200: #e5e7eb;
+    --neutral-300: #d1d5db;
+    --neutral-400: #9ca3af;
+    --neutral-500: #6b7280;
+    --neutral-600: #4b5563;
+    --neutral-700: #374151;
+    --neutral-800: #1f2937;
+    --neutral-900: #111827;
+
+    /* Dark Theme Colors */
+    --dark-bg-primary: #0f0f0f;
+    --dark-bg-secondary: #1a1a1a;
+    --dark-text-primary: #ffffff;
+    --dark-text-secondary: #a3a3a3;
+
+    /* Status Colors */
+    --success-50: #f0fdf4;
+    --success-500: #22c55e;
+    --success-600: #16a34a;
+    --warning-50: #fffbeb;
+    --warning-500: #f59e0b;
+    --warning-600: #d97706;
+    --error-50: #fef2f2;
+    --error-500: #ef4444;
+    --error-600: #dc2626;
+
+    /* Component Specific */
+    --card-bg: var(--background);
+    --card-border: var(--neutral-200);
+    --button-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --button-shadow-hover: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --background: var(--dark-bg-primary);
+    --foreground: var(--dark-text-primary);
+    --card-bg: var(--dark-bg-secondary);
+    --card-border: var(--neutral-700);
+}
+
+/* =========================================
+   TAILWIND THEME CONFIGURATION
+   ========================================= */
+
+@theme {
+    /* Base Colors */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    /* Semantic Color System */
+    --color-primary-50: var(--primary-50);
+    --color-primary-100: var(--primary-100);
+    --color-primary-200: var(--primary-200);
+    --color-primary-300: var(--primary-300);
+    --color-primary-400: var(--primary-400);
+    --color-primary-500: var(--primary-500);
+    --color-primary-600: var(--primary-600);
+    --color-primary-700: var(--primary-700);
+    --color-primary-800: var(--primary-800);
+    --color-primary-900: var(--primary-900);
+
+    --color-secondary-50: var(--secondary-50);
+    --color-secondary-100: var(--secondary-100);
+    --color-secondary-200: var(--secondary-200);
+    --color-secondary-300: var(--secondary-300);
+    --color-secondary-400: var(--secondary-400);
+    --color-secondary-500: var(--secondary-500);
+    --color-secondary-600: var(--secondary-600);
+    --color-secondary-700: var(--secondary-700);
+    --color-secondary-800: var(--secondary-800);
+    --color-secondary-900: var(--secondary-900);
+
+    /* Accent Colors */
+    --color-accent-orange-50: var(--accent-orange-50);
+    --color-accent-orange: var(--accent-orange-500);
+    --color-accent-orange-600: var(--accent-orange-600);
+    --color-accent-teal-50: var(--accent-teal-50);
+    --color-accent-teal: var(--accent-teal-500);
+    --color-accent-teal-600: var(--accent-teal-600);
+    --color-accent-golden-50: var(--accent-golden-50);
+    --color-accent-golden: var(--accent-golden-500);
+
+    /* Status Colors */
+    --color-success-50: var(--success-50);
+    --color-success: var(--success-500);
+    --color-success-600: var(--success-600);
+    --color-warning-50: var(--warning-50);
+    --color-warning: var(--warning-500);
+    --color-warning-600: var(--warning-600);
+    --color-error-50: var(--error-50);
+    --color-error: var(--error-500);
+    --color-error-600: var(--error-600);
+
+    /* Legacy Support - Gradually migrate away from these */
+    --color-lavender-lightest: var(--secondary-50);
+    --color-lavender-light: var(--secondary-200);
+    --color-lavender: var(--secondary-100);
+    --color-lavender-dark: var(--secondary-300);
+    --color-lavender-darkest: var(--secondary-700);
+    --color-burgendy: #3a2c39;
+    --color-sky: #69d1d4;
+    --color-sky-dark: var(--accent-teal-600);
+    --color-sky-light: var(--primary-300);
+    --color-sky-lightest: var(--primary-50);
+    --color-peacock: #89b0b2;
+    --color-orange: var(--accent-orange);
+    --color-golden: var(--accent-golden-50);
+
+    /* Typography */
+    --font-poppins: var(--font-poppins);
+
+    /* Spacing Scale - 4px base unit */
+    --spacing-xs: 0.25rem; /* 4px */
+    --spacing-sm: 0.5rem; /* 8px */
+    --spacing-md: 1rem; /* 16px */
+    --spacing-lg: 1.5rem; /* 24px */
+    --spacing-xl: 2rem; /* 32px */
+    --spacing-2xl: 3rem; /* 48px */
+    --spacing-3xl: 4rem; /* 64px */
+
+    /* Border Radius */
+    --radius-sm: 0.25rem; /* 4px */
+    --radius-md: 0.5rem; /* 8px */
+    --radius-lg: 0.75rem; /* 12px */
+    --radius-xl: 1rem; /* 16px */
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: var(--button-shadow);
+    --shadow-md: var(--button-shadow-hover);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+
+    /* Max Width Scale */
+    --max-width-none: none;
+    --max-width-xs: 20rem; /* 320px */
+    --max-width-sm: 24rem; /* 384px */
+    --max-width-md: 28rem; /* 448px */
+    --max-width-lg: 32rem; /* 512px */
+    --max-width-xl: 36rem; /* 576px */
+    --max-width-2xl: 42rem; /* 672px */
+    --max-width-3xl: 48rem; /* 768px */
+    --max-width-4xl: 56rem; /* 896px */
+    --max-width-5xl: 64rem; /* 1024px */
+    --max-width-6xl: 72rem; /* 1152px */
+    --max-width-7xl: 80rem; /* 1280px */
+    --max-width-full: 100%;
+    --max-width-fit: fit-content;
+    --max-width-screen-sm: 640px;
+    --max-width-screen-md: 768px;
+    --max-width-screen-lg: 1024px;
+    --max-width-screen-xl: 1280px;
+    --max-width-screen-2xl: 1536px;
+
+    /* Additional responsive sizes */
+    --max-width-screen: 100vw;
+    --max-width-min: min-content;
+    --max-width-max: max-content;
+}
+
+/* =========================================
+   UTILITY CLASSES
+   ========================================= */
+
+@utility flex-center {
+    @apply flex items-center justify-center;
+}
+
+@utility flex-between {
+    @apply flex items-center justify-between;
+}
+
+@utility container-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+}
+
+@utility section-spacing {
+    @apply py-12 sm:py-16 lg:py-20;
+}
+
+@utility card-base {
+    @apply bg-white rounded-xl shadow-sm border border-neutral-200;
+}
+
+@utility button-base {
+    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+@utility text-balance {
+    text-wrap: balance;
+}
+
+/* =========================================
+   BASE STYLES
+   ========================================= */
+
+@layer base {
+    * {
+        @apply border-neutral-200;
+    }
+
+    body {
+        @apply font-poppins antialiased;
+        background-color: var(--background);
+        color: var(--foreground);
+    }
+
+    /* Section Defaults */
+    section {
+        @apply w-full mx-auto;
+    }
+
+    /* Interactive Elements */
+    button {
+        @apply cursor-pointer;
+    }
+
+    a {
+        @apply cursor-pointer;
+    }
+
+    /* Focus Styles */
+    button:focus-visible,
+    a:focus-visible {
+        @apply ring-2 ring-primary-500 ring-offset-2 outline-none;
+    }
+
+    button {
+        @apply rounded-full;
+    }
+
+    /* Smooth Scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Typography Improvements */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply text-balance;
+    }
+
+    p {
+        @apply text-pretty;
+    }
+
+    /* Image Defaults */
+    img {
+        @apply max-w-full h-auto;
+    }
+
+    section {
+        @apply w-full p-6 max-w-6xl mx-auto;
+    }
+}
+
+/* =========================================
+   COMPONENT VARIANTS
+   ========================================= */
+
+@layer components {
+    /* Button Variants - will be used by our Button component */
+    .btn-primary {
+        @apply button-base bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+    }
+
+    .btn-secondary {
+        @apply button-base bg-secondary-100 text-secondary-900 hover:bg-secondary-200 focus:ring-secondary-500;
+    }
+
+    .btn-outline {
+        @apply button-base border-2 border-primary-600 text-primary-600 hover:bg-primary-50 focus:ring-primary-500;
+    }
+
+    .btn-ghost {
+        @apply button-base text-neutral-700 hover:bg-neutral-100 focus:ring-neutral-500;
+    }
+
+    /* Card Variants */
+    .card-elevated {
+        @apply card-base shadow-lg hover:shadow-xl transition-shadow;
+    }
+
+    .card-bordered {
+        @apply card-base border-2;
+    }
+
+    /* Section Containers */
+    .section-container {
+        @apply max-w-7xl mx-auto container-padding section-spacing;
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN HELPERS
+   ========================================= */
+
+@layer utilities {
+    /* Container Queries Support */
+    .container-xs {
+        max-width: 480px;
+    }
+    .container-sm {
+        max-width: 640px;
+    }
+    .container-md {
+        max-width: 768px;
+    }
+    .container-lg {
+        max-width: 1024px;
+    }
+    .container-xl {
+        max-width: 1280px;
+    }
+    .container-2xl {
+        max-width: 1536px;
+    }
+}
+
+/* =========================================
+   ANIMATION UTILITIES
+   ========================================= */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.4s ease;
+}
+
+.animate-slide-up {
+    animation: slide-up 0.6s ease;
+}
